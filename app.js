@@ -133,6 +133,16 @@ const captionOutput = document.querySelector("#captionOutput");
 const videoDownload = document.querySelector("#videoDownload");
 const posterDownload = document.querySelector("#posterDownload");
 let posterDataUrl = "";
+let posterBlobUrl = "";
+function dataUrlToBlobUrl(dataUrl) {
+  const comma = dataUrl.indexOf(",");
+  const 【entity-meta¦canonical_name=Meta】 = dataUrl.slice(5, comma);
+  const mime = 【entity-meta¦canonical_name=Meta】.split(";")[0] || "image/webp";
+  const bin = atob(dataUrl.slice(comma + 1));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: mime }));
+}
 let videoObjectUrl = "";
 
 function setMarketingStatus(message, state = "info") {
@@ -198,7 +208,9 @@ posterButton.addEventListener("click", async () => {
     if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl);
     videoObjectUrl = "";
     videoDownload.hidden = true;
-    posterDownload.href = posterDataUrl;
+    if (posterBlobUrl) URL.revokeObjectURL(posterBlobUrl);
+    posterBlobUrl = dataUrlToBlobUrl(posterDataUrl);
+    posterDownload.href = posterBlobUrl;
     posterDownload.hidden = false;
     videoButton.disabled = false;
     setMarketingStatus("Poster is ready. You can now animate it into a video.", "success");
@@ -249,3 +261,5 @@ generatedVideo.addEventListener("ended", () => {
   generatedPoster.hidden = false;
 });
 document.querySelector(".marketing-add").addEventListener("click", () => showToast("Use the campaign brief and service selector to customize your ad"));
+
+posterDownload.addEventListener("click", (e) => { if (!posterDownload.href) return; if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) { e.preventDefault(); window.open(posterDownload.href, "_blank"); } });
