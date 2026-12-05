@@ -167,6 +167,7 @@ function getCampaignPayload() {
 captionButton.addEventListener("click", async () => {
   setBusy(captionButton, true, "Writing caption…");
   captionOutput.hidden = true;
+  if (posterDownload) posterDownload.hidden = true;
   setMarketingStatus("Generating your caption and hashtags…");
   try {
     const result = await requestJson("/api/marketing/caption", getCampaignPayload());
@@ -184,6 +185,7 @@ posterButton.addEventListener("click", async () => {
   setBusy(posterButton, true, "Creating poster…");
   videoButton.disabled = true;
   captionOutput.hidden = true;
+  if (posterDownload) posterDownload.hidden = true;
   setMarketingStatus("Creating your poster with Meta AI…");
   try {
     const result = await requestJson("/api/marketing/poster", getCampaignPayload());
