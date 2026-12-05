@@ -135,3 +135,4 @@ body.drawer-open { overflow: hidden; }
 .caption-output[hidden], .video-download[hidden] { display: none; }
 .creation-buttons button:disabled { opacity: .58; cursor: wait; }
 .video-download { display: inline-block; margin: 10px 0 0; color: #ffd38f; font-size: 12px; font-weight: 700; text-decoration: underline; }
+
