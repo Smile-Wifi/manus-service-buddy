@@ -248,3 +248,5 @@ button, select, textarea, input { -webkit-tap-highlight-color: transparent; touc
   box-shadow: none !important;
 }
 .drawer-link:hover:not(.selected) { background: rgba(255,255,255,.07) !important; }
+.poster-download{display:block;text-align:center;margin:0 0 10px;padding:12px;border-radius:14px;background:#11133f;border:1px solid rgba(255,255,255,.18);color:#ffd38f;font-size:13px;font-weight:800;text-decoration:none}
+.poster-download[hidden]{display:none}

@@ -131,6 +131,7 @@ const generatedPoster = document.querySelector("#generatedPoster");
 const generatedVideo = document.querySelector("#generatedVideo");
 const captionOutput = document.querySelector("#captionOutput");
 const videoDownload = document.querySelector("#videoDownload");
+const posterDownload = document.querySelector("#posterDownload");
 let posterDataUrl = "";
 let videoObjectUrl = "";
 
@@ -195,6 +196,8 @@ posterButton.addEventListener("click", async () => {
     if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl);
     videoObjectUrl = "";
     videoDownload.hidden = true;
+    posterDownload.href = posterDataUrl;
+    posterDownload.hidden = false;
     videoButton.disabled = false;
     setMarketingStatus("Poster is ready. You can now animate it into a video.", "success");
   } catch (error) {
