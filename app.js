@@ -93,7 +93,7 @@ function setDrawerOpen(open) {
   if (open) closeButton.focus();
   else menuButton.focus();
 }
-menuButton.addEventListener("click", () => setDrawerOpen(true));
+menuButton.addEventListener("click", () => setDrawerOpen(!menu.classList.contains("open"))); console.log("menuButton clicked, open=", menu.classList.contains("open"));
 closeButton.addEventListener("click", () => setDrawerOpen(false));
 drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
 document.addEventListener("keydown", (event) => {
